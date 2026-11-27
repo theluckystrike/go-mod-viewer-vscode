@@ -1,0 +1,317 @@
+{
+  "name": "zovo-go-mod-viewer",
+  "displayName": "Go.mod & Dependency Inspector",
+  "description": "Inspect go.mod, go.work and *.go.mod files offline in VS Code: module header, Go version and toolchain, direct and indirect requires, replace, exclude and retract directives, and static findings without running Go or calling the network.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/go-mod-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/go-mod-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/go-mod-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "go.mod",
+    "go.work",
+    "golang",
+    "go modules",
+    "dependencies",
+    "replace",
+    "audit",
+    "inspector"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-gomodview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-gomodview.viewer",
+        "displayName": "Go.mod & Dependency Inspector",
+        "selector": [
+          {
+            "filenamePattern": "go.mod"
+          },
+          {
+            "filenamePattern": "go.work"
+          },
+          {
+            "filenamePattern": "*.go.mod"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoGomodview.openWith",
+        "title": "Open in Go.mod & Dependency Inspector",
+        "category": "Go.mod & Dependency Inspector",
+        "icon": "$(package)"
+      },
+      {
+        "command": "zovoGomodview.openSample",
+        "title": "Open the Sample go.mod File",
+        "category": "Go.mod & Dependency Inspector"
+      },
+      {
+        "command": "zovoGomodview.openWalkthrough",
+        "title": "Get Started",
+        "category": "Go.mod & Dependency Inspector"
+      },
+      {
+        "command": "zovoGomodview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Go.mod & Dependency Inspector"
+      },
+      {
+        "command": "zovoGomodview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Go.mod & Dependency Inspector"
+      },
+      {
+        "command": "zovoGomodview.auditGoMod",
+        "title": "Audit go.mod and replace directives (Pro, 1 free try)",
+        "category": "Go.mod & Dependency Inspector"
+      },
+      {
+        "command": "zovoGomodview.diffGoMods",
+        "title": "Compare two go.mod files (Pro, 1 free try)",
+        "category": "Go.mod & Dependency Inspector"
+      },
+      {
+        "command": "zovoGomodview.exportModuleCsv",
+        "title": "Export Go module inventory (Pro, 1 free try)",
+        "category": "Go.mod & Dependency Inspector"
+      },
+      {
+        "command": "zovoGomodview.zovoPro.auditGoMod",
+        "title": "Zovo Pro: Audit go.mod and replace directives"
+      },
+      {
+        "command": "zovoGomodview.zovoPro.diffGoMods",
+        "title": "Zovo Pro: Compare two go.mod files"
+      },
+      {
+        "command": "zovoGomodview.zovoPro.exportModuleCsv",
+        "title": "Zovo Pro: Export Go module inventory"
+      },
+      {
+        "command": "zovoGomodview.zovoTitle.auditGoMod",
+        "title": "Zovo Pro: Audit go.mod and replace directives"
+      },
+      {
+        "command": "zovoGomodview.zovoTitle.diffGoMods",
+        "title": "Zovo Pro: Compare two go.mod files"
+      },
+      {
+        "command": "zovoGomodview.zovoTitle.exportModuleCsv",
+        "title": "Zovo Pro: Export Go module inventory"
+      },
+      {
+        "command": "zovoGomodview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGomodview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGomodview.unlockWithSponsors",
+        "title": "I already paid: unlock with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGomodview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGomodview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGomodview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGomodview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoGomodview.zovoTitle.auditGoMod",
+          "when": "activeCustomEditorId == 'zovo-gomodview.viewer' && config.zovoGomodview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoGomodview.zovoTitle.diffGoMods",
+          "when": "activeCustomEditorId == 'zovo-gomodview.viewer' && config.zovoGomodview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoGomodview.zovoTitle.exportModuleCsv",
+          "when": "activeCustomEditorId == 'zovo-gomodview.viewer' && config.zovoGomodview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoGomodview.openWith",
+          "when": "resourceFilename =~ /^(go\\.mod|go\\.work|.*\\.go\\.mod)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoGomodview.zovoPro.auditGoMod",
+          "when": "resourceFilename =~ /^(go\\.mod|go\\.work|.*\\.go\\.mod)$/i && !explorerResourceIsFolder && config.zovoGomodview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoGomodview.zovoPro.diffGoMods",
+          "when": "resourceFilename =~ /^(go\\.mod|go\\.work|.*\\.go\\.mod)$/i && !explorerResourceIsFolder && config.zovoGomodview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoGomodview.zovoPro.exportModuleCsv",
+          "when": "resourceFilename =~ /^(go\\.mod|go\\.work|.*\\.go\\.mod)$/i && !explorerResourceIsFolder && config.zovoGomodview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoGomodview.auditGoMod",
+          "when": "config.zovoGomodview.showProTools"
+        },
+        {
+          "command": "zovoGomodview.diffGoMods",
+          "when": "config.zovoGomodview.showProTools"
+        },
+        {
+          "command": "zovoGomodview.exportModuleCsv",
+          "when": "config.zovoGomodview.showProTools"
+        },
+        {
+          "command": "zovoGomodview.zovoPro.auditGoMod",
+          "when": "false"
+        },
+        {
+          "command": "zovoGomodview.zovoPro.diffGoMods",
+          "when": "false"
+        },
+        {
+          "command": "zovoGomodview.zovoPro.exportModuleCsv",
+          "when": "false"
+        },
+        {
+          "command": "zovoGomodview.zovoTitle.auditGoMod",
+          "when": "false"
+        },
+        {
+          "command": "zovoGomodview.zovoTitle.diffGoMods",
+          "when": "false"
+        },
+        {
+          "command": "zovoGomodview.zovoTitle.exportModuleCsv",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Go.mod & Dependency Inspector",
+      "properties": {
+        "zovoGomodview.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Files up to this size open in Go.mod & Dependency Inspector."
+        },
+        "zovoGomodview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Module entries shown on one page."
+        },
+        "zovoGomodview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (go.mod audit, module diff and module inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoGomodview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 go.mod or go.work files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoGomodview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.gomodview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoGomodview.start",
+        "title": "Get started with Go.mod & Dependency Inspector",
+        "description": "Inspect go.mod, go.work and *.go.mod files in VS Code offline.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a go.mod or go.work file",
+            "description": "Click any go.mod, go.work or *.go.mod file in the Explorer, or run Open in Go.mod & Dependency Inspector.\n[Open the sample go.mod file](command:zovoGomodview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A go.mod file open in the inspector showing direct and indirect dependencies, replace, exclude and retract directives, and static findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoGomodview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
